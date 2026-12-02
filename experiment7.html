@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Student Registration</title>
+</head>
+<body>
+  <header>
+    <h1>College Student Registration</h1>
+    <p>Complete the form below to submit your registration details.</p>
+    <p>Fields marked * are required.</p>
+  </header>
+
+  <main>
+    <!-- Replace action="#" with your server endpoint when one is available. -->
+    <form action="#" method="post" autocomplete="on">
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <p>
+          <label for="full-name">Full Name *:</label><br>
+          <input
+            type="text"
+            id="full-name"
+            name="full-name"
+            placeholder="Enter your full name"
+            minlength="2"
+            maxlength="50"
+            autocomplete="name"
+            required>
+        </p>
+
+        <p>
+          <label for="email">Email Address *:</label><br>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            maxlength="100"
+            autocomplete="email"
+            required>
+        </p>
+
+        <p>
+          <label for="phone">Mobile Number *:</label><br>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="10-digit mobile number"
+            pattern="[0-9]{10}"
+            title="Enter exactly 10 digits."
+            minlength="10"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel"
+            required>
+        </p>
+
+        <p>
+          <label for="password">Create Password *:</label><br>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            maxlength="30"
+            autocomplete="new-password"
+            required>
+        </p>
+
+        <p>
+          <label for="date-of-birth">Date of Birth *:</label><br>
+          <input
+            type="date"
+            id="date-of-birth"
+            name="date-of-birth"
+            autocomplete="bday"
+            required>
+        </p>
+
+        <p>
+          <label for="gender">Gender:</label><br>
+          <select id="gender" name="gender">
+            <option value="">Select an option</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="prefer-not-to-say">Prefer not to say</option>
+            <option value="self-describe">I use another description</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="student-photo">Student Photo:</label><br>
+          <input
+            type="file"
+            id="student-photo"
+            name="student-photo"
+            accept="image/png,image/jpeg">
+          <small>Optional. Choose a PNG or JPEG image.</small>
+        </p>
+
+        <p>
+          <label for="address">Home Address:</label><br>
+          <textarea
+            id="address"
+            name="address"
+            placeholder="Street, city, state, and postal code"
+            maxlength="250"
+            autocomplete="street-address"></textarea>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Details</legend>
+
+        <p>
+          <label for="qualification">Highest Qualification *:</label><br>
+          <select id="qualification" name="qualification" required>
+            <option value="">Choose qualification</option>
+            <option value="secondary">Secondary school</option>
+            <option value="higher-secondary">Higher secondary</option>
+            <option value="diploma">Diploma</option>
+            <option value="undergraduate">Undergraduate degree</option>
+            <option value="postgraduate">Postgraduate degree</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="institution">Previous School or College:</label><br>
+          <input
+            type="text"
+            id="institution"
+            name="institution"
+            placeholder="Institution name"
+            maxlength="100"
+            autocomplete="organization">
+        </p>
+
+        <p>
+          <label for="study-program">Program of Interest *:</label><br>
+          <input
+            type="text"
+            id="study-program"
+            name="study-program"
+            list="program-options"
+            placeholder="Choose or enter a program"
+            maxlength="80"
+            required>
+
+          <datalist id="program-options">
+            <option value="Computer Science">
+            <option value="Business Administration">
+            <option value="Engineering">
+            <option value="Arts and Humanities">
+            <option value="Science">
+          </datalist>
+        </p>
+
+        <p>
+          <label for="start-term">Preferred Start Term *:</label><br>
+          <select id="start-term" name="start-term" required>
+            <option value="">Choose a term</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="fall">Fall</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="graduation-year">Year of Completion:</label><br>
+          <input
+            type="number"
+            id="graduation-year"
+            name="graduation-year"
+            min="1950"
+            max="2100"
+            step="1"
+            inputmode="numeric"
+            placeholder="For example, 2025">
+        </p>
+
+        <p>
+          <label for="grade">Final Grade or Percentage:</label><br>
+          <input
+            type="text"
+            id="grade"
+            name="grade"
+            placeholder="For example, 85% or 3.6 GPA"
+            maxlength="20">
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional Information</legend>
+
+        <p>
+          <label for="comments">Anything else you would like us to know?</label><br>
+          <textarea
+            id="comments"
+            name="comments"
+            placeholder="Share any questions or additional details (optional)."
+            maxlength="500"></textarea>
+        </p>
+
+        <p>
+          <input
+            type="checkbox"
+            id="confirm-details"
+            name="confirm-details"
+            required>
+          <label for="confirm-details">
+            I confirm that the information I provided is accurate. *
+          </label>
+        </p>
+      </fieldset>
+
+      <button type="reset">Clear Form</button>
+      <button type="submit">Submit Registration</button>
+    </form>
+  </main>
+
+  <footer>
+    <p><small>Your details should be handled according to your college's privacy policy.</small></p>
+  </footer>
+</body>
+</html>
