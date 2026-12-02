@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student portal for accessing course information, announcements, and student support.">
+  <title>Student Portal | Chitkara University</title>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #f2f6fc;
+      color: #243247;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 30px 20px;
+      background-color: #173b70;
+      color: white;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    nav {
+      background-color: white;
+      border-bottom: 1px solid #dce4ef;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 12px;
+      list-style: none;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: #173b70;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background-color: #e8f0fc;
+    }
+
+    main {
+      width: min(100% - 32px, 1000px);
+      margin: 28px auto;
+    }
+
+    section {
+      margin-bottom: 22px;
+      padding: 22px;
+      border: 1px solid #e0e7f0;
+      border-radius: 10px;
+      background-color: white;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #173b70;
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    article {
+      padding: 16px;
+      border: 1px solid #e0e7f0;
+      border-radius: 8px;
+      background-color: #fbfdff;
+    }
+
+    article h3 {
+      margin-top: 0;
+      color: #245ca4;
+    }
+
+    a { color: #245ca4; }
+
+    .button-link,
+    button {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      background-color: #245ca4;
+      color: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button-link:hover,
+    button:hover {
+      background-color: #173b70;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #dce4ef;
+      text-align: left;
+    }
+
+    th {
+      background-color: #eaf1fb;
+      color: #173b70;
+    }
+
+    label { font-weight: bold; }
+
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px;
+      border: 1px solid #bdc9d8;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    form p { margin-bottom: 16px; }
+
+    footer {
+      padding: 18px;
+      background-color: #173b70;
+      color: white;
+      text-align: center;
+    }
+
+    footer p { margin: 4px; }
+
+    @media (max-width: 600px) {
+      nav ul {
+        align-items: center;
+        flex-direction: column;
+      }
+
+      section { padding: 16px; }
+      table { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Student Portal</h1>
+    <p>Welcome, CSE student! Your learning starts here.</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#courses">My Courses</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <p>Use this portal to find your course information and student updates.</p>
+      <p><strong>Program:</strong> Computer Science and Engineering</p>
+      <p><strong>Semester:</strong> 1</p>
+      <a class="button-link" href="#student-profile">View My Profile</a>
+    </section>
+
+    <section id="student-profile">
+      <h2>Student Profile</h2>
+      <dl>
+        <dt><strong>Student Name</strong></dt>
+        <dd>CSE Student</dd>
+        <dt><strong>Department</strong></dt>
+        <dd>Computer Science and Engineering</dd>
+        <dt><strong>University</strong></dt>
+        <dd>Chitkara University</dd>
+      </dl>
+    </section>
+
+    <section id="courses">
+      <h2>My Courses</h2>
+      <div class="course-list">
+        <article>
+          <h3>Programming Fundamentals</h3>
+          <p>Review programming concepts, practice problems, and lab activities.</p>
+          <a href="#course-details">View course details</a>
+        </article>
+
+        <article>
+          <h3>Web Development</h3>
+          <p>Learn HTML and the fundamentals of creating websites.</p>
+          <a href="#course-details">View course details</a>
+        </article>
+
+        <article>
+          <h3>Computer Systems</h3>
+          <p>Explore the basic parts of a computer and how they work together.</p>
+          <a href="#course-details">View course details</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="course-details">
+      <h2>Course Details</h2>
+      <p>Here is a quick overview of your current courses.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Course</th>
+            <th scope="col">Course Code</th>
+            <th scope="col">Credits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FCS</td>
+            <td>CSE101</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>IWT</td>
+            <td>CSE102</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>SPC</td>
+            <td>CSE103</td>
+            <td>4</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="announcements">
+      <h2>Announcements</h2>
+
+      <article>
+        <h3>Practical File Reminder</h3>
+        <p>Keep your practical file updated with the aim, code, output, and conclusion for each experiment.</p>
+        <small><time datetime="2026-10-30">October 30, 2026</time></small>
+      </article>
+
+      <article>
+        <h3>Welcome to the Student Portal</h3>
+        <p>Check this page regularly for course information and important student updates.</p>
+      </article>
+    </section>
+
+    <section id="feedback">
+      <h2>Send Feedback</h2>
+      <p>Share a question or suggestion about the student portal.</p>
+
+      <form action="#" method="post">
+        <p>
+          <label for="student-name">Name:</label><br>
+          <input type="text" id="student-name" name="student-name" autocomplete="name" required>
+        </p>
+
+        <p>
+          <label for="student-email">Email:</label><br>
+          <input type="email" id="student-email" name="student-email" autocomplete="email" required>
+        </p>
+
+        <p>
+          <label for="feedback-topic">Feedback topic:</label><br>
+          <select id="feedback-topic" name="feedback-topic">
+            <option value="">Choose a topic</option>
+            <option value="courses">Courses</option>
+            <option value="portal">Student portal</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="feedback-message">Feedback:</label><br>
+          <textarea
+            id="feedback-message"
+            name="feedback-message"
+            rows="5"
+            maxlength="500"
+            placeholder="Write your feedback here..."
+            required></textarea>
+        </p>
+
+        <button type="submit">Submit Feedback</button>
+        <button type="reset">Clear Form</button>
+      </form>
+
+      <p role="status">Connect this form to a server to receive feedback submissions.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Need help? Contact your department office.</p>
+    <p>&copy; 2026 Student Portal</p>
+  </footer>
+
+</body>
+</html>
