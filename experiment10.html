@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chitkara University student portal for courses, announcements, and feedback.">
+  <title>Student Portal | Chitkara University</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef4f5;
+      color: #20313a;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #087e83;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #f2a900;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 12px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: white;
+      color: #12333d;
+      font-weight: bold;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .hero {
+      padding: 42px 20px 36px;
+      background: #12333d;
+      color: white;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: min(100%, 1000px);
+      margin: auto;
+    }
+
+    .university-logo {
+      width: 78px;
+      height: 78px;
+      padding: 6px;
+      border-radius: 16px;
+      background: white;
+      object-fit: contain;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      color: #d0e4e6;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid #d8e4e5;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: min(100%, 1000px);
+      margin: auto;
+      padding: 12px 16px;
+      list-style: none;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 13px;
+      border-radius: 20px;
+      color: #23434a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #e1f2f0;
+      color: #087e83;
+    }
+
+    main {
+      width: min(100% - 32px, 1000px);
+      margin: 28px auto;
+    }
+
+    section {
+      margin-bottom: 22px;
+      padding: 24px;
+      border: 1px solid #dce7e8;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 16px rgb(24 55 61 / 5%);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: #12333d;
+      font-size: 1.45rem;
+    }
+
+    h3 {
+      color: #087e83;
+    }
+
+    .aim {
+      border-left: 6px solid #f2a900;
+      background: #fffaf0;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+    }
+
+    .welcome-card {
+      padding: 24px;
+      border-radius: 12px;
+      background: #e5f4f2;
+    }
+
+    .welcome-card h2 {
+      margin-bottom: 8px;
+    }
+
+    .profile-card {
+      padding: 20px;
+      border-radius: 12px;
+      background: #12333d;
+      color: white;
+    }
+
+    .profile-card h2 {
+      color: white;
+    }
+
+    .profile-card dt {
+      margin-top: 12px;
+      color: #a9d9d5;
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .profile-card dd {
+      margin-left: 0;
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    article {
+      padding: 18px;
+      border: 1px solid #dce7e8;
+      border-radius: 12px;
+      background: #fbfdfd;
+    }
+
+    article h3 {
+      margin-top: 0;
+    }
+
+    .course-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #e1f2f0;
+      color: #087e83;
+      font-size: .8rem;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    caption {
+      padding: 8px;
+      color: #52676d;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #dce7e8;
+      text-align: left;
+    }
+
+    thead th {
+      background: #e5f4f2;
+      color: #12333d;
+    }
+
+    tbody th {
+      color: #23434a;
+    }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px;
+      border: 1px solid #cbdadb;
+      border-radius: 10px;
+    }
+
+    legend {
+      padding: 0 8px;
+      color: #12333d;
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #aebfc1;
+      border-radius: 7px;
+      background: white;
+      color: #20313a;
+      font: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    form p {
+      margin-bottom: 16px;
+    }
+
+    button {
+      margin: 4px 6px 4px 0;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 7px;
+      background: #087e83;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #075e63;
+    }
+
+    button[type="reset"] {
+      background: #e8eeee;
+      color: #20313a;
+    }
+
+    button[type="reset"]:hover {
+      background: #d6e1e1;
+    }
+
+    footer {
+      padding: 22px;
+      background: #12333d;
+      color: white;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 4px;
+    }
+
+    @media (max-width: 650px) {
+      .hero-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      table {
+        font-size: .9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img
+        class="university-logo"
+        src="logo1733989968823.jpg"
+        alt="Chitkara University logo">
+      <div>
+        <h1>Student Portal</h1>
+        <p>Your courses, updates, and student support in one place.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#courses">My Courses</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+    </ul>
+  </nav>
+
+  
+    <section id="dashboard" aria-labelledby="dashboard-heading">
+      <div class="dashboard-grid">
+        <div class="welcome-card">
+          <h2 id="dashboard-heading">Welcome, CSE Student!</h2>
+          <p>Use your student portal to explore your courses and read the latest updates.</p>
+          <p><strong>Program:</strong> Computer Science and Engineering</p>
+          <p><strong>Semester:</strong> 1</p>
+          <a href="#student-profile">Go to student profile</a>
+        </div>
+
+        <aside class="profile-card" id="student-profile" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Student Profile</h2>
+          <dl>
+            <dt>Student Name</dt>
+            <dd>CSE Student</dd>
+            <dt>Department</dt>
+            <dd>Computer Science and Engineering</dd>
+            <dt>University</dt>
+            <dd>Chitkara University</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">My Courses</h2>
+
+      <div class="course-list">
+        <article>
+          <span class="course-tag">CSE101</span>
+          <h3>Programming Fundamentals</h3>
+          <p>Review programming concepts, practice problems, and lab activities.</p>
+          <a href="#course-details">See course information</a>
+        </article>
+
+        <article>
+          <span class="course-tag">CSE102</span>
+          <h3>Web Development</h3>
+          <p>Learn HTML and the fundamentals of creating websites.</p>
+          <a href="#course-details">See course information</a>
+        </article>
+
+        <article>
+          <span class="course-tag">CSE103</span>
+          <h3>Computer Systems</h3>
+          <p>Explore the basic parts of a computer and how they work together.</p>
+          <a href="#course-details">See course information</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="course-details" aria-labelledby="details-heading">
+      <h2 id="details-heading">Course Details</h2>
+
+      <table>
+        <caption>Your course names, codes, and credits</caption>
+        <thead>
+          <tr>
+            <th scope="col">Course</th>
+            <th scope="col">Course Code</th>
+            <th scope="col">Credits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Programming Fundamentals</th>
+            <td>CSE101</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <th scope="row">Web Development</th>
+            <td>CSE102</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <th scope="row">Computer Systems</th>
+            <td>CSE103</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="announcements" aria-labelledby="announcements-heading">
+      <h2 id="announcements-heading">Latest Announcements</h2>
+
+      <article>
+        <h3>Practical File Reminder</h3>
+        <p>Keep your practical file updated with the aim, code, output, and conclusion for each experiment.</p>
+      </article>
+
+      <article>
+        <h3>Welcome to the Student Portal</h3>
+        <p>Check this page regularly for course information and important student updates.</p>
+      </article>
+    </section>
+
+    <section id="feedback" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Send Feedback</h2>
+      <p>Have a question or suggestion? Share it using this form.</p>
+      <p id="required-help">Fields marked with * are required.</p>
+
+      <form action="#" method="post" aria-describedby="required-help">
+        <fieldset>
+          <legend>Your Feedback</legend>
+
+          <p>
+            <label for="student-name">Name *</label>
+            <input
+              type="text"
+              id="student-name"
+              name="student-name"
+              autocomplete="name"
+              required>
+          </p>
+
+          <p>
+            <label for="student-email">Email address *</label>
+            <input
+              type="email"
+              id="student-email"
+              name="student-email"
+              autocomplete="email"
+              required>
+          </p>
+
+          <p>
+            <label for="feedback-topic">Feedback topic</label>
+            <select id="feedback-topic" name="feedback-topic">
+              <option value="">Choose a topic</option>
+              <option value="courses">Courses</option>
+              <option value="portal">Student portal</option>
+              <option value="other">Other</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="feedback-message">Your feedback *</label>
+            <textarea
+              id="feedback-message"
+              name="feedback-message"
+              rows="5"
+              maxlength="500"
+              placeholder="Write your feedback here..."
+              required></textarea>
+          </p>
+        </fieldset>
+
+        <button type="submit">Submit Feedback</button>
+        <button type="reset">Clear Form</button>
+      </form>
+
+      <p role="status">Connect this form to a server to receive feedback submissions.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Need help? Contact your department office.</p>
+    <p>2026 Student Portal</p>
+  </footer>
+</body>
+</html>
